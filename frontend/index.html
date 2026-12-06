@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0f1113" />
+<title>SourceTrail · follow any claim back to where it started</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f1113'/><circle cx='10' cy='22' r='3' fill='%2334d399'/><circle cx='22' cy='10' r='4' fill='%2334d399'/><path d='M10 22 L22 10' stroke='%2334d399' stroke-width='2' stroke-dasharray='2 3'/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo"></span>SourceTrail <span class="dim">claim provenance engine</span></div>
+  <div class="by">Gemini ADK · TinyFish</div>
+</header>
+
+<section class="hero">
+  <div class="kicker"><span class="logo"></span>Every claim leaves a trail</div>
+  <h1>Got a claim?<br /><span class="o">Find where it started.</span></h1>
+  <p class="lede">SourceTrail finds every page that repeated a claim and walks the citations back to the original source.
+    You see the exact wording at every step and where the story drifted: numbers rounded, meaning changed,
+    quotes misattributed. If no real origin exists, it tells you that too.</p>
+
+  <form id="form" class="ask">
+    <textarea id="claim" rows="3" placeholder="Paste a claim, headline or quote, e.g. “Einstein said we only use 10% of our brains.”" required></textarea>
+    <div class="ask-row">
+      <label class="tog"><input type="checkbox" id="deepLedger" checked /><span></span>Deep sweep <em>TinySet</em></label>
+      <label class="tog"><input type="checkbox" id="deepTrace" checked /><span></span>Deep research <em>TinyResearch</em></label>
+      <div class="grow"></div>
+      <button type="submit" id="go" class="btn">Follow the trail →</button>
+    </div>
+    <div class="examples" id="examples"></div>
+  </form>
+</section>
+
+<section class="pipeline" id="pipeline"></section>
+
+<main class="workspace hidden" id="workspace">
+  <div class="results">
+    <div class="claimbar"><span class="lbl">CLAIM</span><span id="claimText"></span></div>
+    <div class="tabs" id="tabs"></div>
+    <div id="statement"></div>
+  </div>
+  <aside class="side">
+    <div class="panel">
+      <div class="panel-h"><span>ACTIVITY</span><span class="dim" id="elapsed"></span></div>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><span>CALL TRACE</span><a id="lfLink" class="dim hidden" target="_blank">Open in Langfuse ↗</a></div>
+      <div class="spans" id="spans"></div>
+    </div>
+  </aside>
+</main>
+
+<section class="history" id="historyWrap">
+  <div class="kicker small">Recent trails</div>
+  <div id="history"></div>
+</section>
+
+<footer class="foot"><span>SourceTrail</span><span>Built with Google ADK · Gemini · TinyFish</span></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

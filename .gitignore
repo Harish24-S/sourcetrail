@@ -1,0 +1,28 @@
+# ---- Secrets: never commit ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+service-account*.json
+secrets/
+
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# ---- Local data (saved trails can contain fetched page text) ----
+runs/
+
+# ---- Editor / OS / tooling ----
+.DS_Store
+.idea/
+.vscode/
+.claude/
+*.log
